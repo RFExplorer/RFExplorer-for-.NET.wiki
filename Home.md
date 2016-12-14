@@ -10,4 +10,4 @@ Take a look at the wiki for additional documentation, such as UART command inter
 
 If you want to make public contribution, please contact me at contact(at)rf-explorer(dot)com to become a member of the wiki editor group.
 
-Library reference documentation: [link](https://web-aruba.arocholl.com/RFECommunicator/index.html)
+Library reference documentation: [link](https://web-aruba.arocholl.com/RFECommunicator/annotated.html)
