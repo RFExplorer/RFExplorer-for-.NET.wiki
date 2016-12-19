@@ -4,11 +4,13 @@ RF Explorer is a family of Spectrum Analyzers and Signal Generators targeting RF
 
 This is the main entry point for developers, hackers and advanced users looking for ways to extend RF Explorer or use it in new -creative- ways using .NET. This high level library makes automating your RF Explorer a breeze!
 
-For low level protocol details, visit [UART interface specification](https://github.com/RFExplorer/RFExplorer-for-.NET/wiki/RF-Explorer-UART-API-interface-specification)
-
 This is a community-driven project. We are happy to receive contributions and comments, please send us a note or a pull-request to integrate your contributions.
 
 ## Cross reference documentation
 
 Library reference documentation: [link](https://web-aruba.arocholl.com/RFECommunicator/annotated.html)
+
+## Low level UART reference
+
+The .NET library offers a high level, easy to use RFExplorerCommunicator object to easily interact with your physical device. If you need to extend the library or use additional commands, visit [UART interface specification](https://github.com/RFExplorer/RFExplorer-for-.NET/wiki/RF-Explorer-UART-API-interface-specification)
 
