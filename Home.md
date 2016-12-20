@@ -12,5 +12,5 @@ Library reference documentation: [link](https://web-aruba.arocholl.com/RFECommun
 
 ## Low level UART reference
 
-The .NET library offers a high level, easy to use RFExplorerCommunicator object to easily interact with your physical device. If you need to extend the library or use additional commands, visit [UART interface specification](https://github.com/RFExplorer/RFExplorer-for-.NET/wiki/RF-Explorer-UART-API-interface-specification)
+The .NET library offers a high level, easy to use RFExplorerCommunicator object to interact with your physical RF Explorer device. If you need to extend the library or use additional commands, visit [UART interface specification](https://github.com/RFExplorer/RFExplorer-for-.NET/wiki/RF-Explorer-UART-API-interface-specification)
 
