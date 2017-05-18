@@ -35,7 +35,8 @@ Note different versions of the firmware may support different commands.
 | `SetCalculator`      | `#<Size>C+<CalcMode>` | Request RF Explorer to set onboard calculator mode `<Size>=5 bytes`| 1.11 |
 | `Request_Tracking`   | `#<Size>C3-K: <Start_Freq>, <Freq_Step_KHZ>` | Request RF Explorer to enter tracking mode to work with RFEGEN `<Size>=22 bytes`| 1.12 |
 | `Tracking_Step`      | `#<Size>k <TrackingStep>` | Request RF Explorer to jump over the tracking step frequency and measure it immediately `<Size>=5 bytes`| 1.12 |
-| `SetDSP`      | `#<Size>Cp <DSP_Mode>` | Request RF Explorer to set onboard DSP mode `<Size>=5 bytes`| 1.12 |
+| `SetDSP`             | `#<Size>Cp <DSP_Mode>` | Request RF Explorer to set onboard DSP mode `<Size>=5 bytes`| 1.12 |
+| `SetOffsetDB`        | `#<Size>CO <OffsetDB>` | Request RF Explorer to set onboard Amplitude Offset in dB `<Size>=5 bytes`| 1.18 |
 
 ### These are commands available from PC to RF Explorer _Signal Generator_ only ###
 
@@ -110,6 +111,7 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<Freq_Step_KHZ>`    | `7 ASCII digits, decimal`    | KHZ | Value of frequency sweep/tracking step | 1.12 |
 | `<TrackingStep>`     | `Bynary word 16 bits`        | Steps | Number of scan step being used for tracking or sweep mode | 1.12 |
 | `<AmpOffset>`        | `4 ASCII digits, decimal`    | dB | OffsetDB manually specified in the unit, including sign | 1.12 |
+| `<OffsetDB>`         | `Binary byte`                | dB | Signed byte for OffsetDB manually specified in the unit | 1.18 |
 | `<CalculatorMode>`   | `3 ASCII digits, decimal`    | - | Active calculator mode in the unit, see `<CalcMode>` for values | 1.12 |
 | `<CW_Freq>`          | `7 ASCII digits, decimal`    | KHZ | Value of CW frequency for generator, as well as start frequency for Sweep or tracking | 1.12 |
 | `<HighPowerSW>`      | `1 ASCII digit, decimal`     | - | 0=Low Power (attenuator ON), 1=High Power (attenuator OFF) | 1.12 |
