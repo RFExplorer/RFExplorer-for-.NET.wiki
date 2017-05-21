@@ -14,3 +14,8 @@ Library reference documentation: [link](https://web-aruba.arocholl.com/RFECommun
 
 The .NET library offers a high level, easy to use RFExplorerCommunicator object to interact with your physical RF Explorer device. If you need to extend the library or use additional commands, visit [UART interface specification](https://github.com/RFExplorer/RFExplorer-for-.NET/wiki/RF-Explorer-UART-API-interface-specification)
 
+## RF Explorer ScanRange tool
+
+This tool enables any RF Explorer model to be controlled by simple command line parameters in Windows, Linux or Mac.
+
+Please check the readme.txt file in the RFE_ScanRange subfolder.
