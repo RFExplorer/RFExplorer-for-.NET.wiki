@@ -19,3 +19,5 @@ The .NET library offers a high level, easy to use RFExplorerCommunicator object 
 This tool enables any RF Explorer model to be controlled by simple command line parameters in Windows, Linux or Mac.
 
 Please check the readme.txt file in the RFE_ScanRange subfolder.
+
+The folder also include examples to display output files with gnuplot automatically.
