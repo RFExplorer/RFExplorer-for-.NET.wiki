@@ -37,6 +37,7 @@ Note different versions of the firmware may support different commands.
 | `Tracking_Step`      | `#<Size>k <TrackingStep>` | Request RF Explorer to jump over the tracking step frequency and measure it immediately `<Size>=5 bytes`| 1.12 |
 | `SetDSP`             | `#<Size>Cp <DSP_Mode>` | Request RF Explorer to set onboard DSP mode `<Size>=5 bytes`| 1.12 |
 | `SetOffsetDB`        | `#<Size>CO <OffsetDB>` | Request RF Explorer to set onboard Amplitude Offset in dB `<Size>=5 bytes`| 1.18 |
+| `SetInputStage`        | `#<Size>a<InputStage>` | Request RF Explorer to set onboard input stage mode, available in WSUB1G+ and IoT models only `<Size>=4 bytes`| - |
 
 ### These are commands available from PC to RF Explorer _Signal Generator_ only ###
 
@@ -123,6 +124,7 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<StartPowerLevel>`  | `1 ASCII digit, decimal`     | - | Same as `<PowerLevel>` for Sweep stop  | 1.15 |
 | `<StopHighPowerSW>`  | `1 ASCII digit, decimal`     | - | Same as `<HighPowerSW>` for Sweep stop | 1.15 |
 | `<StopPowerLevel>`   | `1 ASCII digit, decimal`     | - | Same as `<PowerLevel>` for Sweep stop | 1.15 |
+| `<InputStage>`       | `1 ASCII digit, decimal`     | - | '0' for Bypass mode, '1' for Attenuator and '2' for LNA | - |
 
 Note: All information while believe to be accurate is not
 guaranteed, please contact us if you find any typo or missing data.
