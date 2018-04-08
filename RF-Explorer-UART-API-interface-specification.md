@@ -37,7 +37,10 @@ Note different versions of the firmware may support different commands.
 | `Tracking_Step`      | `#<Size>k <TrackingStep>` | Request RF Explorer to jump over the tracking step frequency and measure it immediately `<Size>=5 bytes`| 1.12 |
 | `SetDSP`             | `#<Size>Cp <DSP_Mode>` | Request RF Explorer to set onboard DSP mode `<Size>=5 bytes`| 1.12 |
 | `SetOffsetDB`        | `#<Size>CO <OffsetDB>` | Request RF Explorer to set onboard Amplitude Offset in dB `<Size>=5 bytes`| 1.18 |
-| `SetInputStage`        | `#<Size>a <InputStage>` | Request RF Explorer to set onboard input stage mode, available in WSUB1G+ and IoT models only `<Size>=4 bytes`| - |
+| `SetInputStage`      | `#<Size>a <InputStage>` | Request RF Explorer to set onboard input stage mode, available in WSUB1G+ and IoT models only `<Size>=4 bytes`|  |
+| `SetSweepPoints`     | `#<Size>CJ <Sample_points_ext>` | Request RF Explorer to change to new data point sweep size `<Size>=5 bytes` - this mode support sweep sizes up to 4096 data points|  |
+| `SetSweepPointsLarge`  | `#<Size>Cj <Sample_points_large>` | Request RF Explorer to change to new data point sweep size `<Size>=6 bytes` - this mode support sweep sizes up to 65536 data points|  |
+
 
 ### These are commands available from PC to RF Explorer _Signal Generator_ only ###
 
@@ -65,10 +68,12 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
 | `Current_Setup`      | `#C2-M:<Main_Model>, <Expansion_Model>, <Firmware_Version> <EOL>` | Send current Spectrum Analyzer model setup and firmware version | 1.06 |
-| `Current_Config 1.12`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span>, <RBW>, <AmpOffset>, <CalculatorMode> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI. Note this has been updated in v1.12 | 1.12+ |
-| `Current_Config 1.11`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span>, <RBW> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI. Note this has been updated in v1.09+ to include RBW, so the client software must check for string length to know if the RBW is included or not. | 1.09-1.11 |
-| `Current_Config 1.08`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI | 1.06-1.08 |
-| `Sweep_data`         | `$S<Sample_Steps> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | 1.05 |
+| `Current_Config 1.12` | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_points>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span>, <RBW>, <AmpOffset>, <CalculatorMode> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI. Note this has been updated in v1.12 | 1.12+ |
+| `Current_Config 1.11` | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_points>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span>, <RBW> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI. Note this has been updated in v1.09+ to include RBW, so the client software must check for string length to know if the RBW is included or not. | 1.09-1.11 |
+| `Current_Config 1.08` | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_points>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI | 1.06-1.08 |
+| `Sweep_data`         | `$S<Sample_points> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | 1.05 |
+| `Sweep_data_ext`     | `$s<Sample_points_ext> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | WSUB3G 1.15 - PLUS 3.03 |
+| `Sweep_data_large`   | `$z<Sample_points_large> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | WSUB3G 1.16  - PLUS 3.05 |
 | `Tracking_status` | `#K<0|1>` | Indicates whether tracking mode was enabled '1' or disabled '0'  | 1.12 |
 | `DSP_Mode` | `DSP:<DSP_Mode>` | Send current DSP mode to PC. Note not all DSP modes may be enabled for certain analyzer models  | 1.12 |
 
@@ -94,13 +99,16 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<Amp_Top>`          | `4 ASCII digits, decimal`    | dBm | Highest value of amplitude for GUI | 1.05 |
 | `<Amp_Bottom>`       | `4 ASCII digits, decimal`    | dBm | Lowest value of amplitude for GUI | 1.05 |
 | `<EOL>`              | `0x0A, 0x0D`                 | - | End of line, standard CR + LF | 1.05 |
-| `<Sample_Steps>`     | `Binary byte`                | Steps | Number of sweep steps with values which follows | 1.05 |
 | `<AdBm>`             | `Binary byte`                | dBm | Sampled value in dBm, repeated n times one per sample. To get the real value in dBm, consider this an unsigned byte, divide it by two and change sign to negative. For instance a byte=0x11 (17 decimal) will be -17/2= -8.5dBm. This is now normalized and consistent for all modules and setups | 1.06 |
 | `<baudrate_code>`    | `1 ASCII digit, decimal`     | - | Codified values are: 0-500Kbps, 1-1200bps, 2-2400bps, 3-4800bps, 4-9600bps, 5-19200bps, 6-38400bps, 7-57600bps, 8-115200bps | 1.06 |
-| `<Main_Model>`       | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5, 6G:6 | 1.15 |
-| `<Expansion_Model>`  | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5, 6G:6, NONE:255 | 1.15 |
+| `<Main_Model>`       | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5, 6G:6, WSUB1G_PLUS:10, RFEGEN:60 | 1.15 |
+| `<Expansion_Model>`  | `3 ASCII digits, decimal`    | - | Codified values are 2.4G:4, WSUB3G:5, NONE:255 | 1.15 |
 | `<Firmware_Version>` | `5 ASCII chars `             | - | Standard format xx.yy, may change format for betas or custom versions | 1.06 |
-| `<Sweep_Steps>`      | `4 ASCII digits, decimal `   | Steps | Number of sweep steps in the current configuration, used for analyzer. For generator, used for tracking or frequency sweep steps (2-9999)| 1.06 |
+| `<Sweep_Steps>`      | `4 ASCII digits, decimal `   | Steps | Number of sweep steps in the current configuration, used for generator tracking or frequency sweep steps (2-9999)| 1.06 |
+| `<Sweep_points>`      | `4 ASCII digits, decimal `   | Data Points | Number of sweep Data Points in the current configuration, used for analyzer. For values larger than 9999, it uses 5 ASCII digits.| 1.06 |
+| `<Sample_points>`  | `Binary byte`                | Data Points | Number of sweep Data Points in the current configuration, used for analyzer. The value must be increased by one and multiplied by 16 to get the real number of sweep data points. A value of 0 resolves to 16 sweep points, and 255 is 4096|  |
+| `<Sample_points_ext>`  | `Binary byte`                | Data Points | Number of sweep Data Points in the current configuration, used for analyzer. The value must be increased by one and multiplied by 16 to get the real number of sweep data points. A value of 0 resolves to 16 sweep points, and 255 is 4096|  |
+| `<Sample_points_large>` | `Bynary word 16 bits`    | Data Points | Number of sweep Data Points in the current configuration, used for analyzer. The value MSB comes first, and LSB comes next, to combine into a 16bits integer. | |
 | `<ExpModuleActive>`  | `1 ASCII digit, binary `     | - | 1 if the Expansion module is the active circuit, 0 otherwise (the main board is active) | 1.06 |
 | `<CurrentMode>`      | `3 ASCII digits, decimal`    | - | Codified values are SPECTRUM\_ANALYZER:0, RF\_GENERATOR:1, WIFI\_ANALYZER:2, ANALYZER\_TRACKING:5, RF\_SNIFFER:6, CW\_TRANSMITTER:60, SWEEP\_FREQUENCY:61, SWEEP\_AMPLITUDE:62, GENERATOR\_TRACKING:63, UNKNOWN:255 | 1.15 |
 | `<Min_Freq>`         | `7 ASCII digits, decimal`    | KHZ | Min supported frequency value for the selected RF circuit and mode | 1.06 |
