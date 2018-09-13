@@ -86,7 +86,11 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `Current_Config_FreqSweep`    | `#C3-F: <Start_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data if in frequency sweep mode. | 1.15 |
 | `Current_Config_AmpSweep`     | `#C3-A: <CW_Freq>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data if in amplitude sweep mode. | 1.15 |
 | `Current_Config`     			| `#C3-*: <Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send global configuration settings independently of current working mode. | 1.15 |
-
+| `Current_Config_CW_Exp`  		| `#C5-G: <CW_Freq>, <GenPowerExpansion>, <RFPowerON> <EOL>` | Send current Signal Generator configuration data if in CW mode with expansion board installed | 1.31 |
+| `Current_Config_FreqSweep_Exp`| `#C5-F: pending` | Send current Signal Generator configuration data if in frequency sweep mode with expansion board installed | 1.31 |
+| `Current_Config_AmpSweep_Exp` | `#C5-A: pending` | Send current Signal Generator configuration data if in amplitude sweep mode with expansion board installed | 1.31 |
+| `Current_Config_Exp`     		| `#C5-*: <Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <GenPowerExpansion>, <PowerStep_Reserved>, <StartGenPowerExpansion>, <StopGenPowerExpansion>, <RFPowerON>, <StepDelay> <EOL>` | Send global configuration settings independently of current working mode with expansion board installed | 1.31 |
+| `TemperatureDevice`     		| `#T: <TemperatureCode>` | Send internal device temperature code | 1.31 |
 
 # Data field list #
 
@@ -123,16 +127,20 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<OffsetDB>`         | `Binary byte`                | dB | Signed byte for OffsetDB manually specified in the unit | 1.18 |
 | `<CalculatorMode>`   | `3 ASCII digits, decimal`    | - | Active calculator mode in the unit, see `<CalcMode>` for values | 1.12 |
 | `<CW_Freq>`          | `7 ASCII digits, decimal`    | KHZ | Value of CW frequency for generator, as well as start frequency for Sweep or tracking | 1.12 |
-| `<HighPowerSW>`      | `1 ASCII digit, decimal`     | - | 0=Low Power (attenuator ON), 1=High Power (attenuator OFF) | 1.12 |
-| `<PowerLevel>`       | `1 ASCII digit, decimal`     | - | 0-3=Increasing power level from 0..3 representing nominal 3dB increase power | 1.12 |
 | `<RFPowerON>`        | `1 ASCII digit, decimal`     | - | 0=RF Power is ON (a RF load MUST be connected), 1=RF Power is OFF | 1.12 |
 | `<SerialNumber>`     | `16 ASCII digit`             | - | Device serial number without slash or other decorations | 1.12 |
 | `<StepDelay>`        | `5 ASCII digits, decimal`    | ms | Time in millisec used by a sweep or tracking step to remain in same frequency or amplitude value| 1.15 |
+| `<PowerLevel>`       | `1 ASCII digit, decimal`     | - | 0-3=Increasing power level from 0..3 representing nominal 3dB increase power | 1.12 |
+| `<HighPowerSW>`      | `1 ASCII digit, decimal`     | - | 0=Low Power (attenuator ON), 1=High Power (attenuator OFF) | 1.12 |
 | `<StartHighPowerSW>` | `1 ASCII digit, decimal`     | - | Same as `<HighPowerSW>` for Sweep start | 1.15 |
 | `<StartPowerLevel>`  | `1 ASCII digit, decimal`     | - | Same as `<PowerLevel>` for Sweep stop  | 1.15 |
 | `<StopHighPowerSW>`  | `1 ASCII digit, decimal`     | - | Same as `<HighPowerSW>` for Sweep stop | 1.15 |
 | `<StopPowerLevel>`   | `1 ASCII digit, decimal`     | - | Same as `<PowerLevel>` for Sweep stop | 1.15 |
+| `<GenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Value range between "-60.0" and "+15.0", sign and decimal digit required | 1.31 |
+| `<StartGenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Same as `<GenPowerExpansion>` for Sweep start | 1.31 |
+| `<StopGenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Same as `<GenPowerExpansion>` for Sweep stop | 1.31 |
 | `<InputStage>`       | `1 ASCII digit, decimal`     | - | '0' for Bypass mode, '1' for Attenuator and '2' for LNA | - |
+| `<TemperatureCode>`  | `1 ASCII digit, decimal`     | - | '0'-'6' coded centigrade temperature where 0 means range -10..0C, 1 means 0..10C, etc | 1.31 |
 
 Note: All information while believe to be accurate is not
 guaranteed, please contact us if you find any typo or missing data.
