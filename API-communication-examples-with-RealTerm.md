@@ -12,4 +12,4 @@ You can download RealTerm from https://realterm.sourceforge.io/
 You can work by default at 500,000bps, which is the suggested speed. Alternatively you may work at 2400bps lower speed, in such case you have to change the RF Explorer device configuration (a handheld unit by manually changing CONFIG MENU <baud rate> option, or IoT unit by selecting GPIO2 status when booting up the board).
 The image below shows the configuration in RealTerm to open the port (in this case port 10 or COM10) at 500,000bps 8N1.
 
-![](http://j3.rf-explorer.com/images/stories/Realterm_PortConfiguration.png)
+![Realterm_PortConfiguration](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_PortConfiguration.png)
