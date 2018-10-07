@@ -16,7 +16,10 @@ The image below shows the configuration in RealTerm to open the port (in this ca
 
 Note **Baud**, **Parity**, **Data Bits** and **Stop Bits** configuration parameters. You can open the COM port by clicking the [Open] button.
 
-The next suggested step is configuring the Display terminal parameters. Here you can choose between ASCII, HEX, or HEX+ASCII. We will see which option is best later, at the moment select ASCII mode as shown below
+The next suggested step is configuring the Display terminal parameters. Here you can choose between ASCII, HEX, or HEX+ASCII. We will see which option is best later, for the moment select ASCII mode as shown below
 
 ![Realterm_PortConfiguration](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_TerminalConfiguration.png)
 
+You can now switch to the **Send** tab, so we can use some actual command examples.
+
+The very first one is to simply reset the unit so it reboots clean from any previous status. For that you can see the www.rf-explorer.com/API defines the **Request_Reboot** command as #<Size>r where Size=3 (binary), so we need to send a '#' char, a 0x03 binary byte, and a 'r' char. This is simple to do with RealTerm by using #\x03r string. 
