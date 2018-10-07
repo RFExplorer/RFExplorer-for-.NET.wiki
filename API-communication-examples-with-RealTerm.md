@@ -6,3 +6,10 @@ In some cases it may be useful to interact with a RF Explorer device using a sim
 Therefore simplest terminals such as Hiperterminal are not suitable for reliable communication with RF Explorer. We found the open source RealTerm tool to be the easiest one to use, as it allows to easily mix ASCII and Binary data together. Other tools such as Putty and TeraTerm are also suitable but requires binary only mode which is a bit less user friendly for humans. Below setup and examples are configured for Realterm.
 
 You can download RealTerm from https://realterm.sourceforge.io/
+
+# Configuring RealTerm
+
+You can work by default at 500,000bps, which is the suggested speed. Alternatively you may work at 2400bps lower speed, in such case you have to change the RF Explorer device configuration (a handheld unit by manually changing CONFIG MENU <baud rate> option, or IoT unit by selecting GPIO2 status when booting up the board).
+The image below shows the configuration in RealTerm to open the port (in this case port 10 or COM10) at 500,000bps 8N1.
+
+![](http://j3.rf-explorer.com/images/stories/Realterm_PortConfiguration.png)
