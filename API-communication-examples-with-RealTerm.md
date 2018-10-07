@@ -1,0 +1,8 @@
+The recommended approach to communicate with RF Explorer devices is using a programming language with support for Serial Port communication.
+This include easy to use multi-platform libraries already available for .NET and Python, free download from RF Explorer GITHUB repository, as well as C library for Arduino. All these libraries are provided as open source, so you are free to modify for your own purposes.
+
+In some cases it may be useful to interact with a RF Explorer device using a simple terminal program. As it is usual in high performance serial communication protocols, RF Explorer UART API uses binary data to compress and accelerate data transmission, as otherwise using pure ASCII would lead to slow communication particularly when returning sweep data.
+
+Therefore simplest terminals such as Hiperterminal are not suitable for reliable communication with RF Explorer. We found the open source RealTerm tool to be the easiest one to use, as it allows to easily mix ASCII and Binary data together. Other tools such as Putty and TeraTerm are also suitable but requires binary only mode which is a bit less user friendly for humans. Below setup and examples are configured for Realterm.
+
+You can download RealTerm from https://realterm.sourceforge.io/
