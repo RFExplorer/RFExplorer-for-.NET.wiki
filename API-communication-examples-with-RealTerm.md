@@ -14,7 +14,7 @@ The image below shows the configuration in RealTerm to open the port (in this ca
 
 ![Realterm_PortConfiguration](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_PortConfiguration.png)
 
-Note <Baud>, <Parity>, <Data Bits> and <Stop Bits> configuration parameters. You can open the COM port by clicking the [Open] button.
+Note **Baud**, **Parity**, **Data Bits** and **Stop Bits** configuration parameters. You can open the COM port by clicking the [Open] button.
 
 The next suggested step is configuring the Display terminal parameters. Here you can choose between ASCII, HEX, or HEX+ASCII. We will see which option is best later, at the moment select ASCII mode as shown below
 
