@@ -22,4 +22,4 @@ The next suggested step is configuring the Display terminal parameters. Here you
 
 You can now switch to the **Send** tab, so we can use some actual command examples.
 
-The very first one is to simply reset the unit so it reboots clean from any previous status. For that you can see the www.rf-explorer.com/API defines the **Request_Reboot** command as #<<Size>>r where Size=3 (binary), so we need to send a '#' char, a 0x03 binary byte, and a 'r' char. This is simple to do with RealTerm by using #\x03r string. 
+The very first one is to simply reset the unit so it reboots clean from any previous status. For that you can see the www.rf-explorer.com/API defines the **Request_Reboot** command as #\<Size\>r where Size=3 (binary), so we need to send a '#' char, a 0x03 binary byte, and a 'r' char. This is simple to do with RealTerm by using #\x03r string. 
