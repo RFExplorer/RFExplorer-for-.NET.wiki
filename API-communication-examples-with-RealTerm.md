@@ -9,7 +9,7 @@ You can download RealTerm from https://realterm.sourceforge.io/
 
 # Configuring RealTerm
 
-You can work by default at 500,000bps, which is the suggested speed. Alternatively you may work at 2400bps lower speed, in such case you have to change the RF Explorer device configuration (a handheld unit by manually changing CONFIG MENU <baud rate> option, or IoT unit by selecting GPIO2 status when booting up the board).
+You can work by default at 500,000bps, which is the suggested speed. Alternatively you may work at 2400bps lower speed, in such case you have to change the RF Explorer device configuration (a handheld unit by manually changing CONFIG MENU \<baud rate\> option, or IoT unit by selecting GPIO2 status when booting up the board).
 The image below shows the configuration in RealTerm to open the port (in this case port 10 or COM10, your exact port may be different) at 500,000bps 8N1. You must connect the RF Explorer device to your USB port **before **trying to use RealTerm.
 
 ![Realterm_PortConfiguration](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_PortConfiguration.png)
@@ -18,8 +18,10 @@ Note **Baud**, **Parity**, **Data Bits** and **Stop Bits** configuration paramet
 
 The next suggested step is configuring the Display terminal parameters. Here you can choose between ASCII, HEX, or HEX+ASCII. We will see which option is best later, for the moment select ASCII mode as shown below
 
-![Realterm_PortConfiguration](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_TerminalConfiguration.png)
+![Realterm_DisplayConfiguration](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_TerminalConfiguration.png)
 
 You can now switch to the **Send** tab, so we can use some actual command examples.
 
-The very first one is to simply reset the unit so it reboots clean from any previous status. For that you can see the www.rf-explorer.com/API defines the **Request_Reboot** command as #\<Size\>r where Size=3 (binary), so we need to send a '#' char, a 0x03 binary byte, and a 'r' char. This is simple to do with RealTerm by using #\x03r string. 
+The very first one is to simply reset the unit so it reboots clean from any previous status. For that you can see the www.rf-explorer.com/API defines the **Request_Reboot** command as **#\<Size\>r** where Size=3 (**binary**), so we need to send a '#' char, a 0x03 binary byte, and a 'r' char. This is simple to do with RealTerm by using combined #\x03r command string. See below, to send the command click on [Send ASCII] button.
+
+![Realterm_DisplayConfiguration](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_SendCommand_Example.png)
