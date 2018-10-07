@@ -32,4 +32,11 @@ You should get a screen dump text on terminal screen with firmware version and s
 
 Other simple examples could use ON/OFF LCD screen commands, defined as **Disable_LCD** and **Enable_LCD** in the API. In this case commands will be #\x04L0 and #\x04L1 as depicted in image above.
 
+A more complex example could be using **Request_Config** as #\x04C0 and **Request_Hold** #\x04CH commands, to start receiving sweeps and stop them, respectively. In the example below you can see the response where a number of configuration parameters are received, then a few $S strings with sweep data. 
+
+![Realterm_ascii](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_Ascii.png)
+
+These $S strings are documented in the API as **Sweep_data** and include ASCII and binary data. To help on interpreting the data you can better use HEX+ASCII screen configuration as per below image, so you can more easily identify the $S string start and then manually decode each HEX binary digit to get actual dBm measured value.
+
+![Realterm_ascii-hex](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_Ascii-HEX.png)
 
