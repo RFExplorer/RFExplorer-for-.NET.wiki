@@ -25,3 +25,11 @@ You can now switch to the **Send** tab, so we can use some actual command exampl
 The very first one is to simply reset the unit so it reboots clean from any previous status. For that you can see the www.rf-explorer.com/API defines the **Request_Reboot** command as **#\<Size\>r** where Size=3 (**binary**), so we need to send a '#' char, a 0x03 binary byte, and a 'r' char. This is simple to do with RealTerm by using combined #\x03r command string. See below, to send the command click on [Send ASCII] button.
 
 ![Realterm_DisplayConfiguration](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_SendCommand_Example.png)
+
+You should get a screen dump text on terminal screen with firmware version and serial number, depending on the specific version, copyright notice, etc. You may get more or less information depending on specific version and device model. An example below shows one possible response.
+
+![Realterm_reboot](http://j3.rf-explorer.com/images/stories/RFExplorer/API/Realterm_Reset_Ascii.png)
+
+Other simple examples could use ON/OFF LCD screen commands, defined as **Disable_LCD** and **Enable_LCD** in the API. In this case commands will be #\x04L0 and #\x04L1 as depicted in image above.
+
+
