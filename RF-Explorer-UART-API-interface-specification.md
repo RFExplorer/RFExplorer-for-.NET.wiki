@@ -6,8 +6,9 @@ The commands are split into "Any Model" so are valid to all RF Explorer device m
 
 Note different versions of the firmware may support different commands.
 
-For real-life examples, check this simple article with direct interaction with RealTerm.[link](https://github.com/RFExplorer/RFExplorer-for-.NET/wiki/API-communication-examples-with-RealTerm)
+For real-life examples, check this [simple article with direct interaction with RealTerm](https://github.com/RFExplorer/RFExplorer-for-.NET/wiki/API-communication-examples-with-RealTerm)
 
+For robust communication and advanced use, we suggest our [Python](https://github.com/RFExplorer/RFExplorer-for-Python), [.NET](https://github.com/RFExplorer/RFExplorer-for-.NET) and [C](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino)  libraries.
 
 # Command list #
 
