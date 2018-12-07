@@ -141,7 +141,7 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<GenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Value range between "-60.0" and "+15.0", sign and decimal digit required | 1.31 |
 | `<StartGenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Same as `<GenPowerExpansion>` for Sweep start | 1.31 |
 | `<StopGenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Same as `<GenPowerExpansion>` for Sweep stop | 1.31 |
-| `<InputStage>`       | `1 ASCII digit, decimal`     | - | '0' for Bypass mode, '1' for Attenuator and '2' for LNA | - |
+| `<InputStage>`       | `1 ASCII digit, decimal`     | - | '0' for Bypass mode, '1' for Attenuator 30dB and '2' for LNA 25dB| - |
 | `<TemperatureCode>`  | `1 ASCII digit, decimal`     | - | '0'-'6' coded centigrade temperature where 0 means range -10..0C, 1 means 0..10C, etc | 1.31 |
 
 Note: All information while believe to be accurate is not
