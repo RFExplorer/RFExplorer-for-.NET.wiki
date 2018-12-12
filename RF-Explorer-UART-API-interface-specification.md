@@ -76,7 +76,7 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `Sweep_data`         | `$S<Sample_points> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | 1.05 |
 | `Sweep_data_ext`     | `$s<Sample_points_ext> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | WSUB3G 1.15 - PLUS 3.03 |
 | `Sweep_data_large`   | `$z<Sample_points_large> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | WSUB3G 1.16  - PLUS 3.05 |
-| `Tracking_status` | `#K<0|1>` | Indicates whether tracking mode was enabled '1' or disabled '0'  | 1.12 |
+| `Tracking_status` | `#K<0 1>` | Indicates whether tracking mode was enabled '1' or disabled '0'  | 1.12 |
 | `DSP_Mode` | `DSP:<DSP_Mode>` | Send current DSP mode to PC. Note not all DSP modes may be enabled for certain analyzer models  | 1.12 |
 
 ### These are messages sent from RF Explorer _Signal Generator_ only to PC ###
