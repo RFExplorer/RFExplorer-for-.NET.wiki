@@ -54,10 +54,10 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `StartFreqSweep`     | `#<Size>C3-F: <Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>, <StepDelay>` |  Request Signal Generator baseline to start a frequency sweep `<Size>=37 bytes`| 1.15 |
 | `StartTracking`      | `#<Size>C3-T: <Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>` |  Request Signal Generator baseline to enable Tracking mode `<Size>=31 bytes`| 1.15 |
 | `StartAmpSweep`      | `#<Size>C3-A: <CW_Freq>, <HighPowerSW>, <PowerLevel>, <HighPowerSW>, <PowerLevel>, <StepDelay>` |  Request Signal Generator baseline to amplitude sweep at CW frequency `<Size>=30 bytes`| 1.15 |
-| `EnableCW`           | `#<Size>C5-F: <CW_Freq>, <GenPowerExpansion>` |  Request Signal Generator Combo to enable CW signal at frequency and power level specified | 1.31 |
-| `StartFreqSweep`     | `#<Size>C5-F: <Start_Freq>, <GenPowerExpansion>, <Sweep_Steps>, <Freq_Step_KHZ>, <StepDelay>` |  Request Signal Generator Combo to start a frequency sweep | 1.33 |
-| `StartTracking`      | `#<Size>C5-T: <Start_Freq>, <GenPowerExpansion>, <Sweep_Steps>, <Freq_Step_KHZ>` |  Request Signal Generator Combo to enable Tracking mode `<Size>=31 bytes` | 1.31 |
-| `StartAmpSweep`      | `#<Size>C5-A: <CW_Freq>, <StartGenPowerExpansion>, <StepGenPowerExpansion>, <StopGenPowerExpansion>, <StepDelay>` |  Request Signal Generator Combo to amplitude sweep at CW frequency| 1.33 |
+| `EnableCWExp`           | `#<Size>C5-F: <CW_Freq>, <GenPowerExpansion>` |  Request Signal Generator Combo to enable CW signal at frequency and power level specified | 1.31 |
+| `StartFreqSweepExp`     | `#<Size>C5-F: <Start_Freq>, <GenPowerExpansion>, <Sweep_Steps>, <Freq_Step_KHZ>, <StepDelay>` |  Request Signal Generator Combo to start a frequency sweep | 1.33 |
+| `StartTrackingExp`      | `#<Size>C5-T: <Start_Freq>, <GenPowerExpansion>, <Sweep_Steps>, <Freq_Step_KHZ>` |  Request Signal Generator Combo to enable Tracking mode `<Size>=31 bytes` | 1.31 |
+| `StartAmpSweepExp`      | `#<Size>C5-A: <CW_Freq>, <StartGenPowerExpansion>, <StepGenPowerExpansion>, <StopGenPowerExpansion>, <StepDelay>` |  Request Signal Generator Combo to amplitude sweep at CW frequency| 1.33 |
 | `EnableRFPower`      | `#<Size>CP1` | Enable RF power with current power level and CW frequency configuration `<Size>=5 bytes`| 1.12 |
 | `DisableRFPower`     | `#<Size>CP0` | Disable RF power `<Size>=5 bytes`| 1.12 |
 | `Tracking_Step`      | `#<Size>k <TrackingStep>` | Request Signal Generator baseline to jump to the specific tracking step frequency `<Size>=5 bytes`| 1.12 |
