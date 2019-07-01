@@ -56,8 +56,8 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `StartAmpSweep`      | `#<Size>C3-A: <CW_Freq>, <HighPowerSW>, <PowerLevel>, <HighPowerSW>, <PowerLevel>, <StepDelay>` |  Request Signal Generator baseline to amplitude sweep at CW frequency `<Size>=30 bytes`| 1.15 |
 | `EnableCW`           | `#<Size>C5-F: <CW_Freq>, <GenPowerExpansion>` |  Request Signal Generator Combo to enable CW signal at frequency and power level specified | 1.31 |
 | `StartFreqSweep`     | `#<Size>C5-F: <Start_Freq>, <GenPowerExpansion>, <Sweep_Steps>, <Freq_Step_KHZ>, <StepDelay>` |  Request Signal Generator Combo to start a frequency sweep | 1.33 |
-| `StartTracking`      | `#<Size>C5-T: <Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>` |  Request Signal Generator Combo to enable Tracking mode `<Size>=31 bytes` | 1.31 |
-| `StartAmpSweep`      | `#<Size>C5-A: <CW_Freq>, <GenPowerExpansionStart>, <GenPowerExpansionStep>, <GenPowerExpansionStop>, <StepDelay>` |  Request Signal Generator Combo to amplitude sweep at CW frequency| 1.33 |
+| `StartTracking`      | `#<Size>C5-T: <Start_Freq>, <GenPowerExpansion>, <Sweep_Steps>, <Freq_Step_KHZ>` |  Request Signal Generator Combo to enable Tracking mode `<Size>=31 bytes` | 1.31 |
+| `StartAmpSweep`      | `#<Size>C5-A: <CW_Freq>, <StartGenPowerExpansion>, <StepGenPowerExpansion>, <StopGenPowerExpansion>, <StepDelay>` |  Request Signal Generator Combo to amplitude sweep at CW frequency| 1.33 |
 | `EnableRFPower`      | `#<Size>CP1` | Enable RF power with current power level and CW frequency configuration `<Size>=5 bytes`| 1.12 |
 | `DisableRFPower`     | `#<Size>CP0` | Disable RF power `<Size>=5 bytes`| 1.12 |
 | `Tracking_Step`      | `#<Size>k <TrackingStep>` | Request Signal Generator baseline to jump to the specific tracking step frequency `<Size>=5 bytes`| 1.12 |
@@ -93,9 +93,9 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `Current_Config_AmpSweep`     | `#C3-A: <CW_Freq>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator baseline configuration data in amplitude sweep mode. | 1.15 |
 | `Current_Config`     			| `#C3-*: <Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send global configuration settings independently of current working mode. | 1.15 |
 | `Current_Config_CW_Exp`  		| `#C5-G: <CW_Freq>, <GenPowerExpansion>, <RFPowerON> <EOL>` | Send current Signal Generator configuration data in CW mode with expansion board installed | 1.31 |
-| `Current_Config_FreqSweep_Exp`| `#C5-F: <Start_Freq>, <TotalSteps>, <Freq_Step_KHZ>,` | Send current Signal Generator configuration data in frequency sweep mode with expansion board installed | 1.33 |
-| `Current_Config_AmpSweep_Exp` | `#C5-A: <CW_Freq>, <GenPowerExpansionStart>, <GenPowerExpansionStep>, <GenPowerExpansionStop>, <StepDelay>` | Send current Signal Generator configuration data in amplitude sweep mode with expansion board installed | 1.33 |
-| `Current_Config_Exp`     		| `#C5-*: <Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <GenPowerExpansion>, <PowerStep_Reserved>, <StartGenPowerExpansion>, <StopGenPowerExpansion>, <RFPowerON>, <StepDelay> <EOL>` | Send global configuration settings independently of current working mode with expansion board installed | 1.31 |
+| `Current_Config_FreqSweep_Exp`| `#C5-F: <Start_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <GenPowerExpansion>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data in frequency sweep mode with expansion board installed | 1.33 |
+| `Current_Config_AmpSweep_Exp` | `#C5-A: <CW_Freq>, <StartGenPowerExpansion>, <StepGenPowerExpansion>, <StopGenPowerExpansion>, <StepDelay> <EOL>` | Send current Signal Generator configuration data in amplitude sweep mode with expansion board installed | 1.33 |
+| `Current_Config_Exp`     		| `#C5-*: <Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <GenPowerExpansion>, <StepGenPowerExpansion>, <StartGenPowerExpansion>, <StopGenPowerExpansion>, <RFPowerON>, <StepDelay> <EOL>` | Send global configuration settings independently of current working mode with expansion board installed | 1.31 |
 | `TemperatureDevice`     		| `#T: <TemperatureCode>` | Send internal device temperature code | 1.31 |
 
 # Data field list #
@@ -145,6 +145,7 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<GenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Value range between "-60.0" and "+15.0", sign and decimal digit required | 1.31 |
 | `<StartGenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Same as `<GenPowerExpansion>` for Sweep start | 1.31 |
 | `<StopGenPowerExpansion>` | `3 signed ASCII digit, float`| dBm | Same as `<GenPowerExpansion>` for Sweep stop | 1.31 |
+| `<StepGenPowerExpansion>` | `3 signed ASCII digit, float`| dB | Power step in dB | 1.33 |
 | `<InputStage>`       | `1 ASCII digit, decimal`     | - | '0' for Bypass mode, '1' for Attenuator 30dB and '2' for LNA 25dB| - |
 | `<TemperatureCode>`  | `1 ASCII digit, decimal`     | - | '0'-'6' coded centigrade temperature where 0 means range -10..0C, 1 means 0..10C, etc | 1.31 |
 
