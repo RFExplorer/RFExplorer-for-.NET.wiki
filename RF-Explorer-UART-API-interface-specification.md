@@ -114,7 +114,7 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<Main_Model>`       | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5, 6G:6, WSUB1G_PLUS:10, RFEGEN:60 | 1.15 |
 | `<Expansion_Model>`  | `3 ASCII digits, decimal`    | - | Codified values are 2.4G:4, WSUB3G:5, NONE:255 | 1.15 |
 | `<Firmware_Version>` | `5 ASCII chars `             | - | Standard format xx.yy, may change format for betas or custom versions | 1.06 |
-| `<Sweep_Steps>`      | `4 ASCII digits, decimal `   | Steps | Number of sweep steps in the current configuration, used for generator tracking or frequency sweep steps (2-9999)| 1.06 |
+| `<Sweep_Steps>`      | `4 ASCII digits, decimal `   | Steps | Number of sweep steps in the current configuration, used for generator tracking or frequency sweep steps (1-9999)| 1.06 |
 | `<Sweep_points>`      | `4 ASCII digits, decimal `   | Data Points | Number of sweep Data Points in the current configuration, used for analyzer. For values larger than 9999, it uses 5 ASCII digits.| 1.06 |
 | `<Sample_points>`  | `Binary byte`                | Data Points | Number of sweep Data Points in the current configuration, used for analyzer. The value must be increased by one and multiplied by 16 to get the real number of sweep data points. A value of 0 resolves to 16 sweep points, and 255 is 4096|  |
 | `<Sample_points_ext>`  | `Binary byte`                | Data Points | Number of sweep Data Points in the current configuration, used for analyzer. The value must be increased by one and multiplied by 16 to get the real number of sweep data points. A value of 0 resolves to 16 sweep points, and 255 is 4096|  |
