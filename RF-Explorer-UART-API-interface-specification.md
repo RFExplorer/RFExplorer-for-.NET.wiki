@@ -34,6 +34,7 @@ For robust communication and advanced use, we suggest our [Python](https://githu
 | `AnalyzerConfig`     | `#<Size>C2-F: <Start_Freq>, <End_Freq>, <Amp_Top>, <Amp_Bottom>` | It will change current configuration for RF Explorer where `<Size>=32 bytes` and send current Spectrum Analyzer configuration data back to PC. | 1.06 |
 | `SwitchModuleMain`   | `#<Size>CM<0>` | Request RF Explorer to enable Mainboard module where `<0> is a binary 0 byte` and `<Size>=5 bytes`| 1.11 |
 | `SwitchModuleExp`    | `#<Size>CM<1>` | Request RF Explorer to enable Expansion module (if available) `<1> is a binary 1 byte` and `<Size>=5 bytes`| 1.11 |
+| `SetWifiMode`        | `#<Size>CW<0 1 2>` | Request RF Explorer to enable WiFi mode (if available) where 1=2.4GHz, 2=5GHz and 0=Disable Wifi Analyzer and `<Size>=5 bytes`| 1.31 and 3.16 |
 | `SetCalculator`      | `#<Size>C+<CalcMode>` | Request RF Explorer to set onboard calculator mode `<Size>=5 bytes`| 1.11 |
 | `Request_Tracking`   | `#<Size>C3-K: <Start_Freq>, <Freq_Step_KHZ>` | Request RF Explorer to enter tracking mode to work with Signal Generator baseline `<Size>=22 bytes`| 1.12 |
 | `Tracking_Step`      | `#<Size>k <TrackingStep>` | Request RF Explorer to jump over the tracking step frequency and measure it immediately `<Size>=5 bytes`| 1.12 |
