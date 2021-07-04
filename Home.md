@@ -8,7 +8,7 @@ This is a community-driven project. We are happy to receive contributions and co
 
 ## Cross reference documentation
 
-Library reference documentation: [link](https://web-aruba.arocholl.com/RFECommunicator/annotated.html)
+Library reference documentation: [link](https://j3.rf-explorer.com/dotnetAPI/annotated.html)
 
 ## Low level UART reference
 
